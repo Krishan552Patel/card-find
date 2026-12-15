@@ -1,5 +1,11 @@
 "use client";
 
+// Borrowing tracker: cards lent to or borrowed from friends, with due dates.
+//
+// A record can be added one card at a time or by pasting a deck list, which
+// /api/borrowing/parse-deck turns into a batch of records. Contacts and
+// records are stored per account through the /api/borrowing/* routes.
+
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";

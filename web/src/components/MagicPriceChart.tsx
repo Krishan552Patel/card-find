@@ -1,5 +1,13 @@
 "use client";
 
+// Price-history chart for a Magic card: one line per store, condition and
+// finish, with a time-range toggle (7d to all). Data comes from
+// /api/magic/cards/[id]/history.
+//
+// PokemonPriceChart.tsx is the same component for Pokémon, and
+// RiftboundPriceChart.tsx is close to it; the history point types differ per
+// game. A shared generic chart is the obvious next refactor.
+
 import { useEffect, useMemo, useState } from "react";
 import {
   Area,

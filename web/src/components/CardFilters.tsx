@@ -1,5 +1,13 @@
 "use client";
 
+// Flesh and Blood filter panel: class, talent, subtype, keywords, set, rarity,
+// pitch, foiling, in-stock only, and numeric stats such as cost and power.
+//
+// Filter options come from /api/cards/filters. Selections are written to the
+// URL search params, which the server-rendered card list reads, so filtered
+// views are shareable. Long option lists get a searchable picker; the rarely
+// used filters sit in the "advanced" modal.
+
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ChevronDown } from "lucide-react";

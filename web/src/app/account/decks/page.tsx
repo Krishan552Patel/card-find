@@ -1,5 +1,21 @@
 "use client";
 
+// Deck checkout: paste a deck list (FAB, Magic or Riftbound), price every card
+// across stores, and build carts.
+//
+// Flow: the list is parsed in the browser, sent to /api/account/decks/estimate
+// for in-stock options per card, then shown two ways:
+//   - "single" mode: everything from one chosen store
+//   - "split" mode: the basket optimizer (lib/basket-optimizer.ts) picks the
+//     cheapest set of stores once each store's shipping rule is applied
+// Each store's basket becomes a cart link (Shopify /cart/<variant>:<qty>
+// permalinks), so checkout happens on the store's own site.
+//
+// Saved decks (up to 12) and shipping rules live in localStorage; nothing
+// here is stored on the server. Helpers sit at the top of the file, the page
+// component in the middle, and its sub-components (cart rail, controls,
+// optimizer panel, deck rows) at the bottom.
+
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";

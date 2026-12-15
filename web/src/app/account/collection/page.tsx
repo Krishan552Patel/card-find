@@ -1,4 +1,12 @@
 "use client";
+
+// Collection page: the cards a user owns, with quantities, conditions and
+// current value.
+//
+// Loads the collection from /api/account/collection, prices it through
+// /api/collection/prices, and records a value snapshot for the
+// portfolio-value chart and biggest-movers lists. Supports editing and
+// deleting rows, CSV import and export, and export in CardTrader's format.
 import { useEffect, useState, useCallback, useMemo, useRef, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";

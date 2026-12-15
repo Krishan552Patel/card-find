@@ -33,4 +33,3 @@ Setup and environment variables are in [docs/SETUP.md](../docs/SETUP.md).
   - `data/` – readers for the R2 price-history, trending and search files
   - `cache.ts`, `browse-cache.ts`, `redis.ts`, `price-data-version.ts` – caching
 - `src/data/` – bundled catalog snapshots for Magic, Pokémon and Riftbound
-- `src/app/design-preview/` – a static mock-up of the site's pages used while redesigning (no live data)

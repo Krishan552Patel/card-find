@@ -151,12 +151,12 @@ type FormatKey = keyof typeof FORMAT_LABELS;
 // ── Public API ─────────────────────────────────────────────────────────────
 
 /**
- * Returns the full Magic catalog. Prefers the local snapshot (~19 MB, bundled
+ * Returns the full Magic catalog. Prefers the local snapshot (~51 MB, bundled
  * with the deployment) because Scryfall doesn't have a single-request "give me
  * everything" endpoint — fetching ~30k cards via paginated search would take
  * dozens of requests and a long time.
  *
- * The snapshot is refreshed weekly by the `sync-magic-catalog.yml` workflow.
+ * The snapshot is refreshed weekly by the pipeline's catalog job.
  */
 export async function fetchMagicCatalog(): Promise<MagicCatalog> {
   if (snapshotCache) return snapshotCache;

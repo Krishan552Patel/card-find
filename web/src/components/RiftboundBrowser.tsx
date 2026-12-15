@@ -1,5 +1,12 @@
 "use client";
 
+// Riftbound card browser: search, filters, grid or table view, and pagination.
+//
+// All state (query, filters, page, density, view) lives in the URL search
+// params, so any view can be shared or bookmarked and the back button works.
+// The same component serves the public /riftbound page and an internal tool
+// page; the props choose the API path and link targets for each.
+
 import { formatPrice } from "@/lib/utils";
 import { storeCountLabel } from "@/lib/lowest-price-stats";
 import { FormEvent, useEffect, useMemo, useState } from "react";

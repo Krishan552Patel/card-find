@@ -1,5 +1,9 @@
 "use client";
 
+// Price-history chart for a Pokémon card. Same component as
+// MagicPriceChart.tsx (see the note there), reading
+// /api/pokemon/cards/[id]/history.
+
 import { useEffect, useMemo, useState } from "react";
 import {
   Area,
