@@ -1,0 +1,4 @@
+# core.autocrlf=true would hand a CRLF copy to anything checking out on
+# Windows. Shell scripts must stay LF or they fail on Linux with the useless
+# error "\r: command not found" — and oci-runner-setup.sh runs on the OCI VM.
+*.sh text eol=lf

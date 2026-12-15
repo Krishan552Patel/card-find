@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+:root {
+  /* Tells the browser this is a dark UI so it themes what CSS cannot reach:
+     native select popups, scrollbars, form autofill, spinners and date pickers.
+     Without it those render light-on-dark and look broken against the palette
+     below. Declared here rather than as a <meta> so it also applies to the
+     shadcn controls that fall through to native rendering. */
+  color-scheme: dark;
+
+  /* Neon Minimal (todo.md "Redesign"): near-black page, light body text. */
+  --background: #09090f;
+  --foreground: #ececf3;
+
+  /* shadcn/ui tokens, mapped onto the Neon Minimal palette (dark-only app,
+     so dark values live directly in :root — no .dark variant). */
+  --radius: 0.5rem;
+  --card: #13131c; /* surface */
+  --card-foreground: #ececf3;
+  --popover: #13131c; /* dropdown / dialog / tooltip surface */
+  --popover-foreground: #ececf3;
+  --primary-foreground: #09090f; /* near-black text on pink: 6.33:1 (white is 3.14:1) */
+  --secondary: #1c1c27; /* chip */
+  --secondary-foreground: #ececf3;
+  --muted: #1c1c27;
+  --muted-foreground: #a1a1b5;
+  --accent: #1c1c27; /* chip / hover */
+  --accent-foreground: #ffffff;
+  --destructive: #ff4d8d;
+  --border: #22222f;
+  --input: #2a2a3a;
+  --ring: #ff4d8d;
+  --chart-1: #2ee6c5; /* teal */
+  --chart-2: #8b5cf6; /* magic violet */
+  --chart-3: #ffb84d; /* pokemon amber */
+  --chart-4: #2ee6c5; /* riftbound teal */
+  --chart-5: #ff4d8d; /* fab pink */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+  --font-display: var(--font-space-grotesk);
+
+  /* shadcn/ui token bridge. --color-primary is defined below in @theme
+     (pink); shadcn's bg-primary reuses it, so only the foreground is added. */
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/*
+  Neon Minimal design tokens (spec: todo.md "Redesign — Neon Minimal").
+
+  Defining colors under @theme generates Tailwind v4 utilities
+  (bg-panel, text-text-muted, text-tint-teal, ...) and supports the opacity
+  modifier (bg-bg/95, bg-accent-teal/10). Insets are darker than the panels
+  that contain them (recessed wells):
+
+    page (bg)  ->  panel / surface (lighter)  ->  inset (darker)
+
+  Pink (primary) is the only main-action colour. Teal marks live dots, lowest
+  prices and prices going up. Game colours are categorical tags only.
+  Use these tokens, not raw Tailwind palette colours (emerald-*, red-*, ...).
+*/
+@theme {
+  /* Neon Minimal palette. bg/inset/panel/control are the older token names,
+     kept because most components use them; surface/chip are spec aliases. */
+  --color-bg: #09090f; /* page */
+  --color-inset: #101018; /* wells: inputs, stat tiles, mini-rows */
+  --color-panel: #13131c; /* surface / card */
+  --color-surface: #13131c;
+  --color-control: #1c1c27; /* chip / hover */
+  --color-chip: #1c1c27;
+  --color-control-hover: #2a2a3a;
+  --color-table-head: #101018; /* table header */
+  --color-art-fallback: #13131c;
+  --color-border-default: #22222f;
+  --color-border-strong: #2a2a3a;
+  --color-divider: #1c1c27;
+  --color-text-secondary: #a1a1b5;
+  --color-text-muted: #8a8aa0;
+  --color-text-disabled: #6e6e84;
+
+  --color-primary: #ff4d8d; /* pink: the one main-action colour */
+  --color-primary-fg: #09090f; /* near-black on pink (6.33:1) */
+
+  --color-accent-pink: #ff4d8d;
+  --color-accent-violet: #8b5cf6;
+  --color-accent-amber: #ffb84d;
+  --color-accent-teal: #2ee6c5;
+  --color-tint-pink: #ff8ab4;
+  --color-tint-violet: #b49aff;
+  --color-tint-amber: #ffc978;
+  --color-tint-teal: #5ff0d4;
+  --color-price-up: #2ee6c5; /* teal */
+  --color-price-down: #ff4d8d; /* pink */
+
+  --color-game-fab: #ff4d8d; /* Flesh and Blood */
+  --color-game-magic: #8b5cf6; /* Magic */
+  --color-game-pokemon: #ffb84d; /* Pokemon */
+  --color-game-riftbound: #2ee6c5; /* Riftbound */
+
+  /* Grey ramp remapped to the palette's blue-grey neutrals, so plain
+     text-gray-* classes (and third-party markup) stay on palette. Prefer the
+     named text tokens above in new code: gray-200 = body, gray-400 =
+     text-secondary, gray-500 = text-muted, gray-600 = text-disabled. */
+  --color-gray-100: #f4f4f8;
+  --color-gray-200: #ececf3;
+  --color-gray-300: #c6c6d4;
+  --color-gray-400: #a1a1b5;
+  --color-gray-500: #8a8aa0;
+  --color-gray-600: #6e6e84;
+  --color-gray-700: #2a2a3a;
+  --color-gray-800: #1c1c27;
+  --color-gray-900: #13131c;
+  --color-gray-950: #09090f;
+
+  /* No drop shadows in this theme. */
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
+  --shadow-2xl: none;
+
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Headings use Space Grotesk with tight tracking (spec: "big tight headlines"). */
+h1,
+h2,
+h3 {
+  font-family: var(--font-space-grotesk), Arial, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+@keyframes route-progress {
+  0% {
+    transform: translateX(-120%);
+  }
+  55% {
+    transform: translateX(120%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+/* Signature 4-colour sunset gradient. Spec: only under the hero search and
+   along the bottom edge of card images. */
+@utility bg-signature {
+  background-image: linear-gradient(90deg, #ffb84d, #ff4d8d, #8b5cf6, #2ee6c5);
+}

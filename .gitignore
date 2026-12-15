@@ -1,0 +1,47 @@
+# Environment files
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+vercel.env
+vercel*.env*
+vercel-oracle-wallet-env.txt
+master.env
+.vercel/
+**/.vercel/
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+nul
+
+# Local data
+fab_cards.db
+*.db
+
+# Oracle wallet material
+.oracle-wallet/
+**/.oracle-wallet/
+*.p12
+*.pem
+*.jks
+
+# Local tool settings
+.serena/
+repomix-output.xml
+install.ps1
+
+# Build and dependency output
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+
+# Scraper run logs (CI uploads them as artifacts; never track in git)
+*.log
+# Local data backups
+_backup_*.json
+.vercel
