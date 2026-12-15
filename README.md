@@ -62,9 +62,17 @@ Good places to start reading:
 
 ## Screenshots
 
-| Games | Trending | Mobile |
-| --- | --- | --- |
-| ![Games](docs/screenshots/games.png) | ![Trending](docs/screenshots/trending.png) | ![Mobile](docs/screenshots/mobile-homepage.png) |
+**Card page:** every printing, in-stock prices from each store with the lowest marked, and price history.
+
+![Card page](docs/screenshots/card.png)
+
+**Trending:** biggest moves over a chosen window, with single-store moves flagged.
+
+![Trending](docs/screenshots/trending.png)
+
+| Choose a game | Mobile |
+| --- | --- |
+| ![Games](docs/screenshots/games.png) | ![Mobile](docs/screenshots/mobile.png) |
 
 ## Repository Layout
 
